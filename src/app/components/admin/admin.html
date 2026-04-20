@@ -1,0 +1,35 @@
+<div style="padding: 20px; max-width: 500px;">
+  <h2>Admin: Post New Notice</h2>
+  <form [formGroup]="noticeForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 15px;">
+    
+    <mat-form-field appearance="outline">
+      <mat-label>Notice Title</mat-label>
+      <input matInput formControlName="title">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+  <mat-label>Target Department</mat-label>
+  <mat-select formControlName="dept">
+    <mat-option value="All">All Departments</mat-option>
+    <mat-option value="CSE">CSE</mat-option>
+    <mat-option value="IT">IT</mat-option>
+    <mat-option value="ECE">ECE</mat-option>
+    <mat-option value="EEE">EEE</mat-option>
+    <mat-option value="CIVL">Civil</mat-option>
+    <mat-option value="MECH">Mechanical</mat-option>
+  </mat-select>
+</mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Expiry Date</mat-label>
+      <input matInput type="date" formControlName="expiryDate">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Content</mat-label>
+      <textarea matInput formControlName="content" rows="4"></textarea>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">Publish to Board</button>
+  </form>
+</div>
